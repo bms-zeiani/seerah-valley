@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The family river</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Readex+Pro:wght@300;400;600&family=Reem+Kufi:wght@500;600&display=swap">
+<style>
+:root{color-scheme:dark;--card:#0c2c30f2;--ink:#fff;--soft:#c3dcdd;--gold:#ffd592}
+.sky{--card:#10142af2;--soft:#c5cbea}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:#0b1020;color:var(--ink);font:300 16px/1.55 'Readex Pro',system-ui,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;min-height:44px}:focus-visible{outline:3px solid var(--gold);outline-offset:2px}[hidden]{display:none!important}
+#w{position:fixed;inset:0;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+#w canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#veil{display:grid;place-content:center;position:absolute;inset:0;z-index:9;background:#0b1020;pointer-events:none;transition:opacity .7s}
+#tp{position:absolute;top:12px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:3}#tp button{padding:0 18px;border-radius:24px;background:#0b1520d9;font-weight:400;white-space:nowrap}
+#rt{position:absolute;top:62px;left:50%;transform:translateX(-50%);margin:0;padding:3px 14px;border-radius:14px;background:#0b152099;font-size:13px;white-space:nowrap;pointer-events:none;z-index:2;max-width:94%;overflow:hidden;text-overflow:ellipsis}
+#key{position:absolute;top:66px;left:50%;transform:translate(-50%,-12px);width:min(350px,92%);padding:12px 16px;border-radius:20px;background:#0c2529f7;z-index:5;opacity:0;visibility:hidden;transition:opacity .3s,transform .3s,visibility .3s}#key.v{opacity:1;visibility:visible;transform:translate(-50%,0)}#key p{margin:2px 0 6px;font-size:14px;color:var(--soft)}
+#kl button{display:flex;flex-wrap:wrap;align-items:center;width:100%;text-align:left;padding:5px 10px;border-radius:14px}#kl small{width:100%;padding-left:22px;color:var(--soft);font-size:13px;line-height:1.3}#kl [aria-pressed=true]{background:#ffffff26}
+.dt i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#7fc4d8;margin-right:4px}
+.cP,.cP0{--c:#ffcc4d}.cL{--c:#fff7e0}.cH{--c:#ff7fb0}.cC{--c:#5df07a}.cT{--c:#7cc8ff}.cO{--c:#ff5a3c}.cN{--c:#cfc6ae}.cK{--c:#8fe6df}
+#find{position:absolute;inset:0;z-index:6;background:#0c2529f7;overflow-y:auto;touch-action:pan-y;padding:0 18px 30px;transform:translateY(100%);visibility:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1),visibility .5s;cursor:auto}#find.v{transform:none;visibility:visible}
+#fh{position:sticky;top:0;display:flex;gap:8px;padding:14px 0;background:#0c2529;z-index:1}#q{flex:1;font:inherit;color:#fff;background:#173b40;border:1.5px solid #6f9a9d;border-radius:24px;min-height:48px;padding:0 18px}#fx{width:48px;font-size:26px}
+#fl h2{font:600 17px 'Reem Kufi',sans-serif;color:var(--gold);margin:18px 0 4px}#fl button{display:flex;align-items:baseline;gap:8px;width:100%;text-align:left;padding:9px 0;border-bottom:1px solid #ffffff1f}#fl b{margin-inline-start:auto;font:700 20px/1.2 Amiri,serif;color:#ffe7bd}#fl small{color:var(--soft);font-size:14px}
+.kr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:8px 0}.kr span{color:var(--soft);font-size:14px;min-width:84px}.kr button{border:1.5px solid #7fa5a8;border-radius:22px;padding:0 14px;font-weight:400}
+.n.ib{font-size:21px}.n.ib i{font-size:30px}.n.mi{font-size:13px;font-weight:500}.n.mi i{font-size:15px}.n.cl{font:500 14px/1.2 'Reem Kufi',sans-serif;letter-spacing:.03em;color:#ffe2b0}
+.n{position:absolute;left:0;top:0;padding:0;min-height:0;text-align:center;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s;white-space:nowrap;text-shadow:0 0 3px #000b,0 1px 7px #000c;font:600 15px/1.15 'Reem Kufi',sans-serif}
+.n.v{opacity:1;visibility:visible}.n i{display:block;font:700 19px/1.3 Amiri,serif;color:var(--gold)}.n.k{font-size:17px}.n.k i{font-size:23px}.n.f i{display:none}.n.on{font-size:20px}.n.on i{font-size:30px}
+.river .n{text-shadow:0 0 3px #1a0d04,0 0 8px #1a0d04d9,0 1px 12px #1a0d04}.river .n:not(.cl) i{color:#ffe7bd}.sky .n.d{color:#dfe5f6;font-weight:500}
+#tip{position:absolute;left:50%;transform:translateX(-50%);bottom:22px;margin:0;padding:8px 16px;border-radius:20px;background:#0b1520b8;width:max-content;max-width:92%;font-size:14px;text-align:center;pointer-events:none;transition:opacity .8s}
+#card{position:absolute;left:10px;right:10px;bottom:10px;max-height:46%;overflow-y:auto;background:var(--card);border-radius:22px;padding:18px 20px 16px;transform:translateY(115%);visibility:hidden;transition:transform .7s cubic-bezier(.2,.8,.2,1),visibility .7s;z-index:4;touch-action:pan-y;user-select:text;-webkit-user-select:text;cursor:auto}
+#card.v{transform:none;visibility:visible}
+#card h1{font:600 27px/1.15 'Reem Kufi',sans-serif;margin:0 48px 0 0}#card h1 b{font:700 25px/1.2 Amiri,serif;color:var(--gold);margin-inline-start:6px}#card p{margin:8px 0;max-width:62ch}#card .s{color:var(--soft);font-weight:400}#card .g{color:var(--gold);font-weight:400}
+#x{position:absolute;top:10px;right:10px;width:44px;height:44px;font-size:24px;border-radius:50%;line-height:1}
+#card a{display:inline-flex;align-items:center;min-height:44px;color:var(--soft);font-size:14px;margin-right:16px}
+@media(min-width:820px){#find{left:auto;width:430px}#card{left:auto;right:18px;bottom:18px;width:390px;max-height:70%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.n span::before,#kl span::before,.kr button::before,#fl button span::before,.tg span::before{content:"";display:inline-block;width:10px;height:10px;margin-inline-end:6px;border-radius:50%;background:var(--c);vertical-align:.02em;box-shadow:0 0 0 1.5px #0009}
+.cP span::before,.cP0 span::before{border-radius:2px!important;transform:rotate(45deg)}.cO span::before,.kr .cO::before{border-radius:1px!important}.cN span::before,.kr .cN::before,.cT span::before,.kr .cT::before{background:#1a0d04cc!important;border:2.5px solid var(--c);box-shadow:0 0 0 1px #1a0d04b0!important}.kr .cP::before,.kr .cP0::before{border-radius:2px;transform:rotate(45deg)}
+.n.ten span::before{box-shadow:0 0 0 2px #1a0d04,0 0 0 4px var(--c)!important;margin-inline-end:9px}.n.mi span::before{width:7px;height:7px;border-width:1.5px}
+.n small{display:none;font:400 13px/1.25 'Readex Pro',sans-serif;color:#ffe9c4}.n.cp small{display:block}.n.dimd{opacity:.16!important}.n:not(.v).dimd{opacity:0!important}.tg{font-size:14px;margin:6px 0 0!important}.w{font-weight:600}.kr span{width:100%;min-width:0}#fl button{align-items:center}#fl button span{white-space:nowrap}#fl small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cK span::before{border-radius:3px!important}.n.cK{color:#d8fbf7}
+</style></head><body class="river">
+<main id="w" aria-label="The family line. Drag to move, pinch to come closer, tap a name to read about them"><div id="ns"></div><div id="veil">Drawing the river</div>
+<div id="tp"><button id="fb" aria-expanded="false">Find someone</button><button id="kb" aria-expanded="false">Colours</button></div><p id="rt"></p><div id="key" aria-label="What the colours mean"><p>Tap one to light up only those people.</p><div id="kl"></div><p class="dt"><i></i><i></i><i></i> Dotted water joins people by marriage.</p></div>
+<p id="tip">Drag to travel up the river. Pinch to see it all.</p>
+<section id="card" aria-live="polite"><div id="cb"></div><button id="x" aria-label="Close">×</button></section><section id="find" aria-label="Find someone"><div id="fh"><input id="q" type="search" placeholder="Type a name" aria-label="Type a name" autocomplete="off"><button id="fx" aria-label="Close">×</button></div><div id="fl"></div><p id="no" hidden>Nobody here by that name yet.</p></section></main>
+<script src="../lib/three.min.js"></script><script src="people.js"></script><script src="kin.js"></script><script src="line.js"></script></body></html>
